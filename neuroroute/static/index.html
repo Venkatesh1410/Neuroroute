@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroRoute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2314380f' width='32' height='32' rx='16'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23b6f06a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="frame">
+    <header class="top">
+      <a class="brand" href="#route">
+        <span class="mark" aria-hidden="true"></span>
+        <span>NeuroRoute</span>
+      </a>
+      <nav aria-label="Views">
+        <button type="button" data-view="route" class="nav on">Route</button>
+        <button type="button" data-view="ledger" class="nav">Ledger</button>
+      </nav>
+      <p class="status" id="backend"><i></i><span>Loading</span></p>
+    </header>
+
+    <main>
+      <section id="view-route" class="view bento">
+        <form id="ask" class="card composer">
+          <div class="card-head">
+            <h1>What should it route?</h1>
+          </div>
+          <label class="sr" for="query">Question</label>
+          <textarea id="query" name="query" rows="3" maxlength="2000" placeholder="What is the capital of Japan?"></textarea>
+          <div class="samples" id="samples" aria-label="Examples"></div>
+          <details class="options">
+            <summary>Options</summary>
+            <div class="row">
+              <label class="field">Risk tag
+                <select id="risk" name="risk">
+                  <option value="">From the wording</option>
+                  <option value="low">Caller: low</option>
+                  <option value="medium">Caller: medium</option>
+                  <option value="high">Caller: high</option>
+                </select>
+              </label>
+              <label class="field">First path
+                <select id="pin" name="pin_first">
+                  <option value="">Let the estimator choose</option>
+                  <option value="P1">Pin the small model</option>
+                  <option value="P2">Pin the medium model</option>
+                  <option value="P5">Pin medium and the code tool</option>
+                  <option value="P8">Pin the heavy pipeline</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint" id="hint">A caller can raise the risk tag. The wording can raise it too, and a low tag does not lower a medical or safety question.</p>
+          </details>
+          <div class="actions">
+            <label class="attach" id="attach-image">Image<input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+            <label class="attach" id="attach-audio">Audio<input id="audio" type="file" accept="audio/*,.wav,.mp3,.webm"></label>
+            <button type="submit" class="go" id="go">Route this</button>
+          </div>
+          <div id="banner" class="banner" hidden></div>
+        </form>
+
+        <div class="card score" id="score">
+          <div class="card-head">
+            <span class="tag dark"><b>&#10022;</b> Confidence</span>
+            <span class="tag soft" id="risk-tag">no run yet</span>
+          </div>
+          <p class="label">Calibrated score</p>
+          <p class="big" id="conf-num">&mdash;</p>
+          <div class="track"><div class="fill" id="conf-fill"></div><div class="tick" id="conf-tick" hidden></div></div>
+          <p class="hint" id="conf-note">The bar is fitted per risk tier on held-out data.</p>
+          <div class="tiles">
+            <div class="tile"><span class="label">This run</span><b id="run-cost">&mdash;</b><span id="run-ms">&nbsp;</span></div>
+            <div class="tile"><span class="label">Heavy pipeline</span><b id="heavy-cost">&mdash;</b><span id="heavy-ms">&nbsp;</span></div>
+          </div>
+        </div>
+
+        <div class="card span-12 flow-card">
+          <div class="card-head flow-head">
+            <div class="flow-title">
+              <h2>Pipeline &amp; gates</h2>
+              <span class="tag soft" id="flow-badge">blueprint</span>
+            </div>
+            <div class="flow-controls">
+              <span class="flow-legend">
+                <span><i class="dot on"></i>active</span>
+                <span><i class="dot esc"></i>gate fail / escalate</span>
+                <span><i class="dot idle"></i>bypassed</span>
+              </span>
+              <button type="button" class="replay" id="replay" hidden>Replay</button>
+            </div>
+          </div>
+
+          <div class="flow-scroll">
+            <svg id="flow-svg" class="flow-svg" viewBox="0 0 1120 356" role="img" aria-label="NeuroRoute pipeline and decision gates flowchart">
+              <defs>
+                <marker id="arr-idle" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1.2L6.8 4L1 6.8" fill="none" stroke="#cfd4cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1.2L6.8 4L1 6.8" fill="none" stroke="#123a0e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1.2L6.8 4L1 6.8" fill="none" stroke="#f26a2b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <g class="stage-labels">
+                <text x="62" y="20" text-anchor="middle">1 · GATEWAY</text>
+                <text x="242" y="20" text-anchor="middle">2 · PERCEIVE</text>
+                <text x="382" y="20" text-anchor="middle">3 · PLAN</text>
+                <text x="578" y="20" text-anchor="middle">4 · TOOLS</text>
+                <text x="733" y="20" text-anchor="middle">5 · MODEL TIER</text>
+                <text x="900" y="20" text-anchor="middle">6 · GATES &amp; VERIFY</text>
+                <text x="1062" y="20" text-anchor="middle">7 · OUT</text>
+              </g>
+
+              <g class="wires">
+                <path id="w-in-mod" class="wire" d="M 110 158 L 136 158"/>
+                <path id="w-mod-text" class="wire" d="M 186 158 L 325 158"/>
+                <path id="w-mod-perc" class="wire" d="M 162 134 L 162 66 L 193 66"/>
+                <path id="w-perc-est" class="wire" d="M 304 66 L 316 66 L 316 158 L 325 158"/>
+
+                <path id="w-est-prep" class="wire" d="M 436 158 L 460 158"/>
+                <path id="w-prep-ret" class="wire" d="M 486 134 L 486 66 L 519 66"/>
+                <path id="w-prep-code" class="wire" d="M 486 182 L 486 248 L 519 248"/>
+                <path id="w-prep-bypass" class="wire" d="M 510 158 L 652 158"/>
+
+                <path id="w-ret-bus" class="wire" d="M 634 66 L 652 66 L 652 158"/>
+                <path id="w-code-bus" class="wire" d="M 634 248 L 652 248 L 652 158"/>
+
+                <path id="w-bus-small" class="wire" d="M 652 158 L 652 66 L 669 66"/>
+                <path id="w-bus-med" class="wire" d="M 652 158 L 669 158"/>
+                <path id="w-bus-large" class="wire" d="M 652 158 L 652 248 L 669 248"/>
+
+                <path id="w-up-sm" class="wire" d="M 733 92 L 733 129"/>
+                <path id="w-up-ml" class="wire" d="M 733 184 L 733 219"/>
+
+                <path id="w-small-conf" class="wire" d="M 794 66 L 812 66 L 812 158 L 826 158"/>
+                <path id="w-med-conf" class="wire" d="M 794 158 L 826 158"/>
+                <path id="w-large-conf" class="wire" d="M 794 248 L 812 248 L 812 158 L 826 158"/>
+
+                <path id="w-conf-risk" class="wire" d="M 880 158 L 914 158"/>
+                <path id="w-risk-ver" class="wire" d="M 942 132 L 942 95"/>
+                <path id="w-ver-ans" class="wire" d="M 998 66 L 1007 66 L 1007 124 L 1015 124"/>
+                <path id="w-ver-abs" class="wire" d="M 998 76 L 1007 76 L 1007 194 L 1015 194"/>
+                <path id="w-risk-ans" class="wire" d="M 968 158 L 994 158 L 994 124 L 1015 124"/>
+                <path id="w-risk-abs" class="wire" d="M 968 158 L 994 158 L 994 194 L 1015 194"/>
+
+                <path id="w-esc-conf" class="wire rail" d="M 854 184 L 854 322 L 578 322"/>
+                <path id="w-esc-ver" class="wire rail" d="M 998 84 L 1007 84 L 1007 322 L 854 322"/>
+                <path id="w-esc-ret" class="wire rail" d="M 578 322 L 504 322 L 504 80 L 519 80"/>
+                <path id="w-esc-code" class="wire rail" d="M 578 322 L 578 277"/>
+                <path id="w-esc-tier" class="wire rail" d="M 733 322 L 733 277"/>
+              </g>
+
+              <g class="wire-labels">
+                <text x="248" y="150" text-anchor="middle">text</text>
+                <text x="154" y="96" text-anchor="end">media</text>
+                <text x="950" y="114" text-anchor="start">high</text>
+                <text x="984" y="116" text-anchor="middle">pass</text>
+                <text x="984" y="210" text-anchor="middle">hold</text>
+              </g>
+
+              <g id="n-input" class="fnode" data-node="input" tabindex="0">
+                <rect x="14" y="130" width="96" height="56" rx="16"/>
+                <text class="ntitle" x="62" y="154" text-anchor="middle">Input</text>
+                <text class="nsub" id="sub-input" x="62" y="172" text-anchor="middle">text · risk</text>
+              </g>
+
+              <g id="g-media" class="fgate" data-node="gate-media" tabindex="0">
+                <polygon points="162,134 186,158 162,182 138,158"/>
+                <text class="gtitle" x="162" y="161" text-anchor="middle">media?</text>
+              </g>
+
+              <g id="n-perceive" class="fnode" data-node="perceive" tabindex="0">
+                <rect x="196" y="40" width="108" height="52" rx="15"/>
+                <text class="ntitle" id="title-perceive" x="250" y="62" text-anchor="middle">Vision / ASR</text>
+                <text class="nsub" id="sub-perceive" x="250" y="79" text-anchor="middle">OCR · whisper</text>
+              </g>
+
+              <g id="n-estimator" class="fnode" data-node="estimator" tabindex="0">
+                <rect x="328" y="130" width="108" height="56" rx="16"/>
+                <text class="ntitle" x="382" y="154" text-anchor="middle">Estimator</text>
+                <text class="nsub" id="sub-estimator" x="382" y="172" text-anchor="middle">score P1–P8</text>
+              </g>
+
+              <g id="g-prep" class="fgate" data-node="gate-prep" tabindex="0">
+                <polygon points="486,134 510,158 486,182 462,158"/>
+                <text class="gtitle" x="486" y="161" text-anchor="middle">tools?</text>
+              </g>
+
+              <g id="n-retrieve" class="fnode" data-node="retrieve" tabindex="0">
+                <rect x="522" y="40" width="112" height="52" rx="15"/>
+                <text class="ntitle" x="578" y="62" text-anchor="middle">Retrieve</text>
+                <text class="nsub" id="sub-retrieve" x="578" y="79" text-anchor="middle">bm25 corpus</text>
+              </g>
+
+              <g id="n-code" class="fnode" data-node="code" tabindex="0">
+                <rect x="522" y="222" width="112" height="52" rx="15"/>
+                <text class="ntitle" x="578" y="244" text-anchor="middle">Code tool</text>
+                <text class="nsub" id="sub-code" x="578" y="261" text-anchor="middle">python-sandbox</text>
+              </g>
+
+              <g id="n-small" class="fnode" data-node="small" tabindex="0">
+                <rect x="672" y="40" width="122" height="52" rx="15"/>
+                <text class="ntitle" x="733" y="62" text-anchor="middle">Small</text>
+                <text class="nsub" id="sub-small" x="733" y="79" text-anchor="middle">tier 1</text>
+              </g>
+
+              <g id="n-medium" class="fnode" data-node="medium" tabindex="0">
+                <rect x="672" y="132" width="122" height="52" rx="15"/>
+                <text class="ntitle" x="733" y="154" text-anchor="middle">Medium</text>
+                <text class="nsub" id="sub-medium" x="733" y="171" text-anchor="middle">tier 2</text>
+              </g>
+
+              <g id="n-large" class="fnode" data-node="large" tabindex="0">
+                <rect x="672" y="222" width="122" height="52" rx="15"/>
+                <text class="ntitle" x="733" y="244" text-anchor="middle">Large</text>
+                <text class="nsub" id="sub-large" x="733" y="261" text-anchor="middle">tier 3</text>
+              </g>
+
+              <g id="g-conf" class="fgate" data-node="gate-conf" tabindex="0">
+                <polygon points="854,132 880,158 854,184 828,158"/>
+                <text class="gtitle" x="854" y="161" text-anchor="middle">conf?</text>
+                <text class="gmeta" id="meta-conf" x="854" y="200" text-anchor="middle">score ≥ bar</text>
+              </g>
+
+              <g id="g-risk" class="fgate" data-node="gate-risk" tabindex="0">
+                <polygon points="942,132 968,158 942,184 916,158"/>
+                <text class="gtitle" x="942" y="161" text-anchor="middle">risk?</text>
+                <text class="gmeta" id="meta-risk" x="942" y="200" text-anchor="middle">high → verify</text>
+              </g>
+
+              <g id="n-verifier" class="fnode" data-node="verifier" tabindex="0">
+                <rect x="886" y="40" width="112" height="52" rx="15"/>
+                <text class="ntitle" x="942" y="62" text-anchor="middle">Verifier</text>
+                <text class="nsub" id="sub-verifier" x="942" y="79" text-anchor="middle">cross-family</text>
+              </g>
+
+              <g id="n-answer" class="fnode term" data-node="answer" tabindex="0">
+                <rect x="1018" y="101" width="88" height="46" rx="23"/>
+                <text class="ntitle" x="1062" y="128" text-anchor="middle">Answer</text>
+              </g>
+
+              <g id="n-abstain" class="fnode term" data-node="abstain" tabindex="0">
+                <rect x="1018" y="171" width="88" height="46" rx="23"/>
+                <text class="ntitle" x="1062" y="198" text-anchor="middle">Abstain</text>
+              </g>
+
+              <g id="esc-banner" class="esc-pill" data-node="escalation" tabindex="0">
+                <rect x="498" y="309" width="444" height="26" rx="13"/>
+                <text id="esc-text" x="720" y="326" text-anchor="middle">Escalation loop · low relevance → repair · number clash → code · doubt → upgrade</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector" id="inspector">
+            <span class="tag soft" id="insp-tag">blueprint</span>
+            <p id="insp-text">Click any station or gate to inspect its rule and telemetry, or run a prompt to watch the signal flow down the line.</p>
+          </div>
+        </div>
+
+        <div class="card answer-card">
+          <div class="card-head"><h2>Answer</h2><span class="tag soft" id="verdict">waiting</span></div>
+          <div id="answer-body"><p class="muted">Pick an example or ask your own question. The answer and the reason it stopped appear here.</p></div>
+        </div>
+
+        <div class="card path-card">
+          <div class="card-head"><h2>Path</h2><span class="tag soft" id="step-count">0 nodes</span></div>
+          <div id="path-body" class="nodes"><p class="muted">Each node the planner paid for shows up in order, with its model, latency and cost.</p></div>
+        </div>
+
+        <div class="card log-card">
+          <div class="card-head"><h2>Why</h2></div>
+          <div id="log-body" class="log"><p class="muted">One line per decision: why this path, and why each step was added.</p></div>
+        </div>
+      </section>
+
+      <section id="view-ledger" class="view bento" hidden>
+        <div class="card span-12 lede-card">
+          <p class="label">This browser only</p>
+          <h1>Runs from this session.</h1>
+          <p class="lede">The ledger is stored for this browser session. Another session cannot read it.</p>
+        </div>
+        <div class="span-12" id="ledger-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
