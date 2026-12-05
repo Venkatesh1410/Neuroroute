@@ -1,0 +1,376 @@
+{
+  "seed": 20261205,
+  "n": {
+    "train": 600,
+    "cal": 300,
+    "test": 500
+  },
+  "backend": "sim",
+  "note": "Rehearsal on simulated tiers with a fixed capability gap, priced from configs/prices.json. Reference latency is the price-card sum, not a live GPU. The test cut was not used to fit the estimator, the lambdas, or the thresholds.",
+  "lambda_cost": 64.0,
+  "lambda_latency": 8e-05,
+  "thresholds": {
+    "low": 0.9,
+    "medium": 0.9,
+    "high": 0.9
+  },
+  "lifts": {
+    "code_disagree": 0.5384615384615384,
+    "code_default": 0.085,
+    "upgrade_disagree": 0.085,
+    "upgrade_default": 0.085,
+    "retrieve_low": 0.42857142857142855,
+    "retrieve_default": 0.22,
+    "verify": 0.05,
+    "resend": 0.5
+  },
+  "best_train_path": "P7",
+  "random_cost_cap": 0.003302222231146362,
+  "methods": [
+    {
+      "accuracy": 1.0,
+      "cost": 0.0008304533333333334,
+      "latency_ms": 320.0,
+      "latency_p95_ms": 1344.0,
+      "cost_per_correct": 0.0008304533333333334,
+      "abstain": 0.05,
+      "wrong_accept": 0.0,
+      "escalation": 0.15,
+      "ece": 0.0,
+      "n": 500,
+      "id": "neuroroute",
+      "label": "NeuroRoute",
+      "cost_vs_heavy": 0.23689635499207606,
+      "latency_vs_heavy": 0.23809523809523808
+    },
+    {
+      "accuracy": 1.0,
+      "cost": 0.0035055555555555556,
+      "latency_ms": 1344.0,
+      "latency_p95_ms": 1724.0,
+      "cost_per_correct": 0.0035055555555555556,
+      "abstain": 0.05,
+      "wrong_accept": 0.0,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "heavy",
+      "label": "Fixed heavy pipeline",
+      "cost_vs_heavy": 1.0,
+      "latency_vs_heavy": 1.0
+    },
+    {
+      "accuracy": 0.384,
+      "cost": 0.00026555555555555555,
+      "latency_ms": 98.0,
+      "latency_p95_ms": 478.0,
+      "cost_per_correct": 0.0006915509259259259,
+      "abstain": 0.0,
+      "wrong_accept": 0.616,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "always_small",
+      "label": "Always small",
+      "cost_vs_heavy": 0.07575277337559429,
+      "latency_vs_heavy": 0.07291666666666667
+    },
+    {
+      "accuracy": 0.654,
+      "cost": 0.0007988888888888889,
+      "latency_ms": 278.0,
+      "latency_p95_ms": 658.0,
+      "cost_per_correct": 0.0012215426435609922,
+      "abstain": 0.34,
+      "wrong_accept": 0.056,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "always_medium",
+      "label": "Always medium",
+      "cost_vs_heavy": 0.227892234548336,
+      "latency_vs_heavy": 0.20684523809523808
+    },
+    {
+      "accuracy": 0.74,
+      "cost": 0.003332222222222221,
+      "latency_ms": 988.0,
+      "latency_p95_ms": 1368.0,
+      "cost_per_correct": 0.004503003003003001,
+      "abstain": 0.31,
+      "wrong_accept": 0.0,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "always_large",
+      "label": "Always large",
+      "cost_vs_heavy": 0.9505546751188585,
+      "latency_vs_heavy": 0.7351190476190477
+    },
+    {
+      "accuracy": 0.91,
+      "cost": 0.001054111111111111,
+      "latency_ms": 320.0,
+      "latency_p95_ms": 1344.0,
+      "cost_per_correct": 0.0011583638583638582,
+      "abstain": 0.02,
+      "wrong_accept": 0.09,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "rules",
+      "label": "Hand-written rules",
+      "cost_vs_heavy": 0.30069730586370835,
+      "latency_vs_heavy": 0.23809523809523808
+    },
+    {
+      "accuracy": 0.74,
+      "cost": 0.002088355555555555,
+      "latency_ms": 398.0,
+      "latency_p95_ms": 1348.0,
+      "cost_per_correct": 0.002822102102102102,
+      "abstain": 0.31,
+      "wrong_accept": 0.0,
+      "escalation": 0.63,
+      "ece": null,
+      "n": 500,
+      "id": "cascade",
+      "label": "Cascade, no planner",
+      "cost_vs_heavy": 0.5957274167987321,
+      "latency_vs_heavy": 0.2961309523809524
+    },
+    {
+      "accuracy": 0.6279999999999999,
+      "cost": 0.0009556296296296296,
+      "latency_ms": 355.3333333333333,
+      "latency_p95_ms": 608.8,
+      "cost_per_correct": 0.0015217032318943148,
+      "abstain": 0.1733333333333333,
+      "wrong_accept": 0.24766666666666665,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "random",
+      "label": "Random under the cost cap",
+      "cost_vs_heavy": 0.27260433174854726,
+      "latency_vs_heavy": 0.26438492063492064
+    },
+    {
+      "accuracy": 1.0,
+      "cost": 0.0006936533333333334,
+      "latency_ms": 314.0,
+      "latency_p95_ms": 658.0,
+      "cost_per_correct": 0.0006936533333333334,
+      "abstain": 0.05,
+      "wrong_accept": 0.0,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "oracle",
+      "label": "Oracle, cheapest correct path",
+      "cost_vs_heavy": 0.19787258320126785,
+      "latency_vs_heavy": 0.23363095238095238
+    },
+    {
+      "accuracy": 1.0,
+      "cost": 0.003338888888888889,
+      "latency_ms": 1024.0,
+      "latency_p95_ms": 1404.0,
+      "cost_per_correct": 0.003338888888888889,
+      "abstain": 0.05,
+      "wrong_accept": 0.0,
+      "escalation": 0.0,
+      "ece": null,
+      "n": 500,
+      "id": "best_train_path",
+      "label": "Best train path (P7)",
+      "cost_vs_heavy": 0.9524564183835182,
+      "latency_vs_heavy": 0.7619047619047619
+    }
+  ],
+  "vs_heavy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+  },
+  "vs_random": {
+    "diff": 0.3720000000000001,
+    "lo": 0.34264833333333344,
+    "hi": 0.40240166666666666
+  },
+  "by_kind": {
+    "neuroroute": {
+      "factual": {
+        "accuracy": 1.0,
+        "cost": 0.0004710222222222223,
+        "n": 125
+      },
+      "math": {
+        "accuracy": 1.0,
+        "cost": 0.0007777777777777781,
+        "n": 100
+      },
+      "multihop": {
+        "accuracy": 1.0,
+        "cost": 0.0014974222222222224,
+        "n": 125
+      },
+      "tool": {
+        "accuracy": 1.0,
+        "cost": 0.0007740888888888891,
+        "n": 50
+      },
+      "image": {
+        "accuracy": 1.0,
+        "cost": 0.0007071111111111112,
+        "n": 50
+      },
+      "audio": {
+        "accuracy": 1.0,
+        "cost": 0.00034666666666666656,
+        "n": 50
+      }
+    },
+    "heavy": {
+      "factual": {
+        "accuracy": 1.0,
+        "cost": 0.003475555555555557,
+        "n": 125
+      },
+      "math": {
+        "accuracy": 1.0,
+        "cost": 0.0034755555555555564,
+        "n": 100
+      },
+      "multihop": {
+        "accuracy": 1.0,
+        "cost": 0.003475555555555557,
+        "n": 125
+      },
+      "tool": {
+        "accuracy": 1.0,
+        "cost": 0.0034755555555555555,
+        "n": 50
+      },
+      "image": {
+        "accuracy": 1.0,
+        "cost": 0.0036644444444444437,
+        "n": 50
+      },
+      "audio": {
+        "accuracy": 1.0,
+        "cost": 0.003586666666666666,
+        "n": 50
+      }
+    }
+  },
+  "risk_coverage": [
+    {
+      "coverage": 0.05,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.15,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.2,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.25,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.3,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.35,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.4,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.45,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.5,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.55,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.6,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.65,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.7,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.75,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.8,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.85,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.9,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.95,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "risk": 0.0
+    }
+  ],
+  "targets": {
+    "accuracy_drop_vs_heavy": 0.0,
+    "cost_fraction_of_heavy": 0.23689635499207606,
+    "latency_fraction_of_heavy": 0.23809523809523808,
+    "ece": 0.0,
+    "random_diff_lo": 0.34264833333333344
+  }
+}

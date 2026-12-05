@@ -1,0 +1,1433 @@
+{
+  "models": {
+    "small": "mistralai/ministral-3b-2512",
+    "medium": "qwen/qwen3-30b-a3b-instruct-2507",
+    "large": "moonshotai/kimi-k2.6",
+    "verifier": "google/gemma-4-26b-a4b-it"
+  },
+  "seed": 20261205,
+  "elapsed_s": 417.0,
+  "summary": {
+    "n": 42,
+    "methods": {
+      "neuroroute": {
+        "accuracy": 0.9761904761904762,
+        "mean_cost": 0.00047407966798941804,
+        "median_latency_ms": 1387.5062214998397,
+        "p95_latency_ms": 13155.617524000152,
+        "abstain_rate": 0.023809523809523808
+      },
+      "heavy": {
+        "accuracy": 0.9523809523809523,
+        "mean_cost": 0.0013650822385714286,
+        "median_latency_ms": 2510.694108500542,
+        "p95_latency_ms": 11662.103784150522,
+        "abstain_rate": 0.023809523809523808
+      },
+      "medium": {
+        "accuracy": 0.7380952380952381,
+        "mean_cost": 0.00012056833333333334,
+        "median_latency_ms": 1033.8674134997273,
+        "p95_latency_ms": 6348.291153350335,
+        "abstain_rate": 0.2619047619047619
+      }
+    },
+    "vs_heavy": {
+      "accuracy_diff": 0.023809523809523836,
+      "accuracy_diff_ci": [
+        -0.04761904761904767,
+        0.11904761904761907
+      ],
+      "cost_ratio": 0.3472901885277966,
+      "cost_ratio_ci": [
+        0.19184602822966168,
+        0.5277317286654692
+      ],
+      "latency_ratio": 0.5526384981755097
+    },
+    "by_kind": {
+      "factual": {
+        "neuroroute": 1.0,
+        "heavy": 1.0,
+        "medium": 1.0
+      },
+      "math": {
+        "neuroroute": 1.0,
+        "heavy": 0.8333333333333334,
+        "medium": 1.0
+      },
+      "multihop": {
+        "neuroroute": 1.0,
+        "heavy": 0.8888888888888888,
+        "medium": 0.1111111111111111
+      },
+      "tool": {
+        "neuroroute": 1.0,
+        "heavy": 1.0,
+        "medium": 0.5
+      },
+      "image": {
+        "neuroroute": 0.8888888888888888,
+        "heavy": 1.0,
+        "medium": 1.0
+      },
+      "audio": {
+        "neuroroute": 1.0,
+        "heavy": 1.0,
+        "medium": 1.0
+      }
+    }
+  },
+  "rows": {
+    "neuroroute": [
+      {
+        "id": "test-factual-0001",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 1.9662222222222224e-05,
+        "latency": 809.8397850000838,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-factual-0092",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 4.956222222222223e-05,
+        "latency": 4577.156155999735,
+        "path": "P2",
+        "escalated": false
+      },
+      {
+        "id": "test-factual-0052",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 1.2362222222222223e-05,
+        "latency": 383.18553900008556,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-factual-0079",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.409222222222223e-05,
+        "latency": 3454.553012999175,
+        "path": "P2",
+        "escalated": false
+      },
+      {
+        "id": "test-factual-0002",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 1.2662222222222223e-05,
+        "latency": 601.6572569999043,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-factual-0081",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.002222222222222e-05,
+        "latency": 900.5819300002331,
+        "path": "P2",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0175",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 7.456111111111111e-05,
+        "latency": 927.7692180001395,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0181",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 7.771111111111112e-05,
+        "latency": 696.6739679999591,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0197",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 9.820111111111112e-05,
+        "latency": 1347.3101539992058,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0148",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.763111111111112e-05,
+        "latency": 804.1325829997731,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0138",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.763111111111112e-05,
+        "latency": 803.4024329997919,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-math-0192",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 9.66111111111111e-05,
+        "latency": 973.5009340000033,
+        "path": "P5",
+        "escalated": false
+      },
+      {
+        "id": "test-multihop-0330",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.001745581388888889,
+        "latency": 21920.80713000009,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0296",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.00020734888888888892,
+        "latency": 1425.9686429997091,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0308",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.002143152888888889,
+        "latency": 9900.48825699991,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0312",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0019273888888888889,
+        "latency": 9745.570613000513,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0234",
+        "kind": "multihop",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002158888888888889,
+        "latency": 1915.3435290001144,
+        "path": "P4",
+        "escalated": false
+      },
+      {
+        "id": "test-multihop-0343",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.002951887888888889,
+        "latency": 3352.3590819987876,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-tool-0390",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.579888888888888e-05,
+        "latency": 896.0702309997432,
+        "path": "P4",
+        "escalated": false
+      },
+      {
+        "id": "test-tool-0393",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.30488888888889e-05,
+        "latency": 6156.76518700015,
+        "path": "P4",
+        "escalated": false
+      },
+      {
+        "id": "test-tool-0366",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.441222222222222e-05,
+        "latency": 7867.665398999823,
+        "path": "P2",
+        "escalated": false
+      },
+      {
+        "id": "test-tool-0359",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0001161688888888889,
+        "latency": 6876.906613999512,
+        "path": "P4",
+        "escalated": false
+      },
+      {
+        "id": "test-tool-0385",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.30488888888889e-05,
+        "latency": 6176.623899999999,
+        "path": "P4",
+        "escalated": false
+      },
+      {
+        "id": "test-tool-0351",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.905222222222223e-05,
+        "latency": 1943.202374000255,
+        "path": "P2",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0425",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002142511111111111,
+        "latency": 892.445042000043,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0427",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002143511111111111,
+        "latency": 811.7197319998813,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0449",
+        "kind": "image",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 0.0004165041666666667,
+        "latency": 2557.765010999552,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-image-0426",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002143511111111111,
+        "latency": 23967.29582900033,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0421",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002143511111111111,
+        "latency": 1240.7104869999675,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0414",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002150511111111111,
+        "latency": 1349.0437999999704,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0471",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012647333333333334,
+        "latency": 999.7863990001933,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0456",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012647333333333334,
+        "latency": 679.0564590001013,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0452",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012677333333333335,
+        "latency": 876.6152990001574,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0462",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012677333333333335,
+        "latency": 662.373809000208,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0467",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012617333333333333,
+        "latency": 791.6690579995775,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-audio-0470",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00012647333333333334,
+        "latency": 1156.5952139999426,
+        "path": "P1",
+        "escalated": false
+      },
+      {
+        "id": "test-image-0447",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004333197777777778,
+        "latency": 2718.4566010000926,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0322",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.002372508888888889,
+        "latency": 13326.94011700018,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-image-0445",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00041068527777777776,
+        "latency": 2278.671462000624,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0348",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0034427448888888893,
+        "latency": 7076.207105999987,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-multihop-0307",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0001854788888888889,
+        "latency": 1544.2300810001543,
+        "path": "verify",
+        "escalated": true
+      },
+      {
+        "id": "test-image-0441",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004351197777777778,
+        "latency": 2470.6626020006515,
+        "path": "verify",
+        "escalated": true
+      }
+    ],
+    "heavy": [
+      {
+        "id": "test-factual-0001",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0006451038888888889,
+        "latency": 1537.5558710003534
+      },
+      {
+        "id": "test-factual-0092",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0006676088888888889,
+        "latency": 2426.967785000801
+      },
+      {
+        "id": "test-factual-0052",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004832388888888889,
+        "latency": 1641.3596799994993
+      },
+      {
+        "id": "test-factual-0079",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004365488888888889,
+        "latency": 873.8150020009416
+      },
+      {
+        "id": "test-factual-0002",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00048453088888888887,
+        "latency": 1819.2482169998984
+      },
+      {
+        "id": "test-factual-0081",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0005448488888888888,
+        "latency": 1658.6869760004847
+      },
+      {
+        "id": "test-math-0175",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0012864018888888889,
+        "latency": 3313.342616999893
+      },
+      {
+        "id": "test-math-0181",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004049808888888889,
+        "latency": 1244.0504749994434
+      },
+      {
+        "id": "test-math-0197",
+        "kind": "math",
+        "risk": "low",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0055806998888888884,
+        "latency": 17348.327448999175
+      },
+      {
+        "id": "test-math-0148",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0003631488888888889,
+        "latency": 1585.200362001291
+      },
+      {
+        "id": "test-math-0138",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00048028888888888887,
+        "latency": 1888.8837350006215
+      },
+      {
+        "id": "test-math-0192",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.002669858888888889,
+        "latency": 4808.844664999146
+      },
+      {
+        "id": "test-multihop-0330",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.002394597388888889,
+        "latency": 7240.541970999533
+      },
+      {
+        "id": "test-multihop-0296",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 0.0018132548888888887,
+        "latency": 26386.08913799921
+      },
+      {
+        "id": "test-multihop-0308",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0018855888888888888,
+        "latency": 10761.989996999677
+      },
+      {
+        "id": "test-multihop-0312",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0013183588888888889,
+        "latency": 2297.6697799996546
+      },
+      {
+        "id": "test-multihop-0234",
+        "kind": "multihop",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0009534508888888888,
+        "latency": 11709.47819400057
+      },
+      {
+        "id": "test-multihop-0343",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.002326674888888889,
+        "latency": 8244.239773000249
+      },
+      {
+        "id": "test-tool-0390",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0009725998888888889,
+        "latency": 2827.3890980000433
+      },
+      {
+        "id": "test-tool-0393",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0008714188888888889,
+        "latency": 1614.5093929991563
+      },
+      {
+        "id": "test-tool-0366",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0004432588888888889,
+        "latency": 1960.8876800004
+      },
+      {
+        "id": "test-tool-0359",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.001171624888888889,
+        "latency": 2730.026221999782
+      },
+      {
+        "id": "test-tool-0385",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0012553867688888888,
+        "latency": 4221.624062000177
+      },
+      {
+        "id": "test-tool-0351",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0008504148888888889,
+        "latency": 2107.285774000178
+      },
+      {
+        "id": "test-image-0425",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0009476817777777776,
+        "latency": 1727.8422059998993
+      },
+      {
+        "id": "test-image-0427",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0007497347777777779,
+        "latency": 2084.2594639989547
+      },
+      {
+        "id": "test-image-0449",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0020977427777777776,
+        "latency": 2878.5524100003604
+      },
+      {
+        "id": "test-image-0426",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0008656364177777778,
+        "latency": 3173.3415130002177
+      },
+      {
+        "id": "test-image-0421",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0023538677777777775,
+        "latency": 7728.939575999924
+      },
+      {
+        "id": "test-image-0414",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0007445777777777778,
+        "latency": 2236.589424998805
+      },
+      {
+        "id": "test-audio-0471",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00052713,
+        "latency": 1567.0851809999876
+      },
+      {
+        "id": "test-audio-0456",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.000592355,
+        "latency": 1881.079165999785
+      },
+      {
+        "id": "test-audio-0452",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0007155925,
+        "latency": 2594.4204320002827
+      },
+      {
+        "id": "test-audio-0462",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0005635,
+        "latency": 1959.6358250000267
+      },
+      {
+        "id": "test-audio-0467",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00054691,
+        "latency": 1703.2268410002362
+      },
+      {
+        "id": "test-audio-0470",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00056798,
+        "latency": 1734.4004890000579
+      },
+      {
+        "id": "test-image-0447",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0023935227777777774,
+        "latency": 2980.4565960003165
+      },
+      {
+        "id": "test-multihop-0322",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.002524966888888889,
+        "latency": 6176.064076000461
+      },
+      {
+        "id": "test-image-0445",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0034502377777777776,
+        "latency": 5753.081393999331
+      },
+      {
+        "id": "test-multihop-0348",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.002758436388888889,
+        "latency": 10468.388313000236
+      },
+      {
+        "id": "test-multihop-0307",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0011146638888888888,
+        "latency": 4958.397111000653
+      },
+      {
+        "id": "test-image-0441",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0035150277777777775,
+        "latency": 5456.07391199976
+      }
+    ],
+    "medium": [
+      {
+        "id": "test-factual-0001",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.7842222222222224e-05,
+        "latency": 725.9075599997304
+      },
+      {
+        "id": "test-factual-0092",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.320222222222223e-05,
+        "latency": 813.62657199971
+      },
+      {
+        "id": "test-factual-0052",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.3782222222222226e-05,
+        "latency": 672.31456600003
+      },
+      {
+        "id": "test-factual-0079",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.349222222222223e-05,
+        "latency": 733.9111560006204
+      },
+      {
+        "id": "test-factual-0002",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.130222222222222e-05,
+        "latency": 878.8790099999533
+      },
+      {
+        "id": "test-factual-0081",
+        "kind": "factual",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.8472222222222223e-05,
+        "latency": 967.2729370006055
+      },
+      {
+        "id": "test-math-0175",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.312222222222223e-05,
+        "latency": 1192.9320319997787
+      },
+      {
+        "id": "test-math-0181",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.942222222222223e-05,
+        "latency": 1522.1300960003719
+      },
+      {
+        "id": "test-math-0197",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.700222222222222e-05,
+        "latency": 1725.7871710000545
+      },
+      {
+        "id": "test-math-0148",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 5.8742222222222226e-05,
+        "latency": 1072.159603999542
+      },
+      {
+        "id": "test-math-0138",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.0722222222222224e-05,
+        "latency": 438.05840800014994
+      },
+      {
+        "id": "test-math-0192",
+        "kind": "math",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.842222222222222e-05,
+        "latency": 3491.587651000562
+      },
+      {
+        "id": "test-multihop-0330",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.5982222222222225e-05,
+        "latency": 803.9110900001178
+      },
+      {
+        "id": "test-multihop-0296",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.790222222222223e-05,
+        "latency": 990.2143279998272
+      },
+      {
+        "id": "test-multihop-0308",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.8482222222222225e-05,
+        "latency": 3721.700819999758
+      },
+      {
+        "id": "test-multihop-0312",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.8482222222222225e-05,
+        "latency": 2759.2485229999584
+      },
+      {
+        "id": "test-multihop-0234",
+        "kind": "multihop",
+        "risk": "medium",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 8.071222222222221e-05,
+        "latency": 1251.236146999152
+      },
+      {
+        "id": "test-multihop-0343",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.982222222222222e-05,
+        "latency": 344.51914999973087
+      },
+      {
+        "id": "test-tool-0390",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.2712222222222224e-05,
+        "latency": 6047.9760390000665
+      },
+      {
+        "id": "test-tool-0393",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.244222222222222e-05,
+        "latency": 11643.22177699997
+      },
+      {
+        "id": "test-tool-0366",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.441222222222222e-05,
+        "latency": 6915.83494399966
+      },
+      {
+        "id": "test-tool-0359",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.738222222222222e-05,
+        "latency": 6364.09721200035
+      },
+      {
+        "id": "test-tool-0385",
+        "kind": "tool",
+        "risk": "medium",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.616222222222223e-05,
+        "latency": 3602.8453239998344
+      },
+      {
+        "id": "test-tool-0351",
+        "kind": "tool",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 6.905222222222223e-05,
+        "latency": 1862.1173449993948
+      },
+      {
+        "id": "test-image-0425",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002585111111111111,
+        "latency": 1260.0555770005376
+      },
+      {
+        "id": "test-image-0427",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00026071111111111115,
+        "latency": 1304.4141950004705
+      },
+      {
+        "id": "test-image-0449",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0002727311111111111,
+        "latency": 2241.5025599994697
+      },
+      {
+        "id": "test-image-0426",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00026071111111111115,
+        "latency": 995.5752229999125
+      },
+      {
+        "id": "test-image-0421",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00026071111111111115,
+        "latency": 878.5743039998924
+      },
+      {
+        "id": "test-image-0414",
+        "kind": "image",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.0002585111111111111,
+        "latency": 1764.5942640002322
+      },
+      {
+        "id": "test-audio-0471",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016973333333333336,
+        "latency": 740.4833250002484
+      },
+      {
+        "id": "test-audio-0456",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016973333333333336,
+        "latency": 759.4886990000377
+      },
+      {
+        "id": "test-audio-0452",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016779333333333333,
+        "latency": 872.5064810005351
+      },
+      {
+        "id": "test-audio-0462",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016779333333333333,
+        "latency": 957.8413039998923
+      },
+      {
+        "id": "test-audio-0467",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016973333333333336,
+        "latency": 888.2937720000045
+      },
+      {
+        "id": "test-audio-0470",
+        "kind": "audio",
+        "risk": "low",
+        "correct": true,
+        "judge_rescued": false,
+        "abstained": false,
+        "cost": 0.00016779333333333333,
+        "latency": 1775.3820240004716
+      },
+      {
+        "id": "test-image-0447",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0002778111111111111,
+        "latency": 1370.9676839999593
+      },
+      {
+        "id": "test-multihop-0322",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 6.042222222222223e-05,
+        "latency": 635.9355739998209
+      },
+      {
+        "id": "test-image-0445",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0002688111111111111,
+        "latency": 800.6226279995535
+      },
+      {
+        "id": "test-multihop-0348",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.982222222222222e-05,
+        "latency": 420.7546119998442
+      },
+      {
+        "id": "test-multihop-0307",
+        "kind": "multihop",
+        "risk": "high",
+        "correct": false,
+        "judge_rescued": false,
+        "abstained": true,
+        "cost": 5.7032222222222224e-05,
+        "latency": 746.4479000002102
+      },
+      {
+        "id": "test-image-0441",
+        "kind": "image",
+        "risk": "high",
+        "correct": true,
+        "judge_rescued": true,
+        "abstained": false,
+        "cost": 0.0002664311111111111,
+        "latency": 1118.5748159997165
+      }
+    ]
+  }
+}
