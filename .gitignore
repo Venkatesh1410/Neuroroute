@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/ledger.sqlite
+data/ledger.sqlite-*
+tests/_ledger.sqlite
+*.egg-info/
+.streamlit/secrets.toml

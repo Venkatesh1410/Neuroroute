@@ -1,0 +1,89 @@
+{
+  "gpu_hour_usd": 0.8,
+  "large_prompt_usd_per_million": 2.5,
+  "large_completion_usd_per_million": 10.0,
+  "notes": "Local tiers are GPU-seconds times gpu_hour_usd. The large tier is a hosted API priced per token. Every comparison uses this card.",
+  "nodes": {
+    "small": {
+      "model": "qwen3.5:2b",
+      "family": "qwen",
+      "gpu_seconds": 0.35,
+      "latency_ms": 90,
+      "prompt_tokens": 90,
+      "completion_tokens": 28,
+      "hosted": false
+    },
+    "medium": {
+      "model": "qwen3.5:9b",
+      "family": "qwen",
+      "gpu_seconds": 1.15,
+      "latency_ms": 270,
+      "prompt_tokens": 180,
+      "completion_tokens": 80,
+      "hosted": false
+    },
+    "large": {
+      "model": "hosted-frontier",
+      "family": "frontier",
+      "gpu_seconds": 0,
+      "latency_ms": 980,
+      "prompt_tokens": 720,
+      "completion_tokens": 150,
+      "hosted": true
+    },
+    "verifier": {
+      "model": "gemma4:e4b",
+      "family": "gemma",
+      "gpu_seconds": 0.75,
+      "latency_ms": 320,
+      "prompt_tokens": 440,
+      "completion_tokens": 48,
+      "hosted": false
+    },
+    "vision": {
+      "model": "gemma4:e4b",
+      "family": "gemma",
+      "gpu_seconds": 0.85,
+      "latency_ms": 380,
+      "prompt_tokens": 0,
+      "completion_tokens": 36,
+      "hosted": false
+    },
+    "asr": {
+      "model": "faster-whisper",
+      "family": "whisper",
+      "gpu_seconds": 0.5,
+      "latency_ms": 300,
+      "prompt_tokens": 0,
+      "completion_tokens": 24,
+      "hosted": false
+    },
+    "retrieve": {
+      "model": "bm25",
+      "family": "local",
+      "gpu_seconds": 0.03,
+      "latency_ms": 36,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "hosted": false
+    },
+    "code": {
+      "model": "python-sandbox",
+      "family": "local",
+      "gpu_seconds": 0.04,
+      "latency_ms": 42,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "hosted": false
+    },
+    "control": {
+      "model": "estimator",
+      "family": "local",
+      "gpu_seconds": 0.01,
+      "latency_ms": 8,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "hosted": false
+    }
+  }
+}

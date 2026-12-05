@@ -1,0 +1,4 @@
+JetBrains Mono
+Copyright 2020 JetBrains s.r.o.
+Licensed under the Apache License, Version 2.0.
+Used to draw the demo plaques the on-device reader is calibrated to.
