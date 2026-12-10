@@ -17,6 +17,31 @@ def client():
     return TestClient(app)
 
 
+def test_receipt_plaque_still_reads_and_a_large_photo_skips_the_grid(monkeypatch):
+    import io
+    import time
+
+    from PIL import Image
+
+    from neuroroute import ocr
+
+    receipt = ocr.read_image(Path("neuroroute/assets/receipt.png").read_bytes())
+    assert receipt["engine"] == "grid"
+    assert "86.40" in receipt["text"]
+
+    def fail_grid(image):
+        raise AssertionError("the plaque grid should not run on a large photo")
+
+    monkeypatch.setattr(ocr, "_grid_read", fail_grid)
+    monkeypatch.setattr(ocr, "_tesseract", lambda image: "")
+    buf = io.BytesIO()
+    Image.new("RGB", (1600, 1200), (240, 240, 240)).save(buf, format="PNG")
+    started = time.perf_counter()
+    result = ocr.read_image(buf.getvalue())
+    assert time.perf_counter() - started < 1.0
+    assert result["engine"] == "none"
+
+
 def test_sandbox_rejects_anything_that_is_not_arithmetic():
     assert safe_calc("(17*23)+48-6") == 433
     assert safe_calc("__import__('os').system('echo no')") is None

@@ -44,6 +44,12 @@ def _session(request: Request, response: Response) -> str:
 
 def _limit(session_id: str) -> None:
     now = time.monotonic()
+    if len(_HITS) > 400:
+        stale = [key for key, stamps in _HITS.items() if not stamps or now - stamps[-1] >= 60]
+        for key in stale:
+            _HITS.pop(key, None)
+        if len(_HITS) > 400:
+            _HITS.clear()
     hits = [stamp for stamp in _HITS.get(session_id, []) if now - stamp < 60]
     if len(hits) >= 40:
         raise HTTPException(status_code=429, detail="Too many routes in the last minute.")
@@ -174,7 +180,10 @@ def main() -> None:
     import uvicorn
 
     port = int(os.environ.get("PORT", "8742"))
-    uvicorn.run("neuroroute.server:app", host="0.0.0.0", port=port)
+    # Localhost unless asked otherwise, so a live API key is not reachable
+    # from the rest of the network.
+    host = os.environ.get("NEUROROUTE_HOST", "127.0.0.1")
+    uvicorn.run("neuroroute.server:app", host=host, port=port)
 
 
 if __name__ == "__main__":

@@ -100,6 +100,17 @@ def _tesseract(image: Image.Image) -> str:
 
 
 _READ_CACHE: dict[str, dict] = {}
+# Demo plaques are a few hundred pixels on a side. Anything larger is a photo.
+_PLAQUE_MAX = (900, 400)
+_OCR_MAX_SIDE = 1600
+_CACHE_LIMIT = 32
+
+
+def _remember(key: str, result: dict) -> dict:
+    if len(_READ_CACHE) >= _CACHE_LIMIT:
+        _READ_CACHE.pop(next(iter(_READ_CACHE)))
+    _READ_CACHE[key] = result
+    return result
 
 
 def read_image(payload: bytes) -> dict:
@@ -110,10 +121,17 @@ def read_image(payload: bytes) -> dict:
         return _READ_CACHE[key]
     try:
         image = Image.open(io.BytesIO(payload))
+        if image.width * image.height > 8_000_000:
+            return {"text": "", "confidence": 0.0, "engine": "none", "note": "Image is too large to read."}
         image.load()
     except Exception:
         return {"text": "", "confidence": 0.0, "engine": "none", "note": "The file is not an image I can open."}
-    text, mean = _grid_read(image)
+    # The grid reader compares every cell in Python. Only plaque-sized
+    # images take that path, so a phone photo does not stall the request.
+    if image.width <= _PLAQUE_MAX[0] and image.height <= _PLAQUE_MAX[1]:
+        text, mean = _grid_read(image)
+    else:
+        text, mean = "", 1.0
     if text and mean < 0.16:
         result = {
             "text": text,
@@ -121,8 +139,10 @@ def read_image(payload: bytes) -> dict:
             "engine": "grid",
             "note": "Read the plaque on the calibrated monospace grid.",
         }
-        _READ_CACHE[key] = result
-        return result
+        return _remember(key, result)
+    if max(image.size) > _OCR_MAX_SIDE:
+        image = image.copy()
+        image.thumbnail((_OCR_MAX_SIDE, _OCR_MAX_SIDE))
     ocr = _tesseract(image)
     if ocr:
         result = {
@@ -131,13 +151,11 @@ def read_image(payload: bytes) -> dict:
             "engine": "tesseract",
             "note": "Tesseract read an image that is not on the plaque grid.",
         }
-        _READ_CACHE[key] = result
-        return result
+        return _remember(key, result)
     result = {
         "text": "",
         "confidence": 0.0,
         "engine": "none",
         "note": "I could not read this image. Plaques use the bundled grid; other pictures need Tesseract.",
     }
-    _READ_CACHE[key] = result
-    return result
+    return _remember(key, result)

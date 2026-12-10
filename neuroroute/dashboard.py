@@ -1,6 +1,6 @@
 """A second view of the same planner, for people who want Streamlit.
 
-    streamlit run neuroroute/dashboard.py --server.port 8743 --server.address 0.0.0.0
+    streamlit run neuroroute/dashboard.py --server.port 8743 --server.address 127.0.0.1
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from neuroroute.runtime import STUDY_PATH
 
 st.set_page_config(page_title="NeuroRoute", layout="wide")
 st.title("NeuroRoute")
-st.caption("Same planner as the main console. Tiers are simulated unless NEUROROUTE_BACKEND=live.")
+st.caption("Same planner as the main console. Tiers are simulated unless NEUROROUTE_BACKEND=live. Demo: https://youtu.be/RpKueBiyBvw")
 
 query = st.text_area("Question", "What is the capital of Japan?")
 pin = st.selectbox("First path", ["", "P1", "P2", "P5", "P8"], format_func=lambda value: value or "Estimator chooses")

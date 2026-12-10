@@ -1,5 +1,7 @@
 # NeuroRoute
 
+**[Watch the demo](https://youtu.be/RpKueBiyBvw)** · **[Slides](docs/NeuroRoute_SNH26_Deck.pptx)**
+
 NeuroRoute routes a question one step at a time. It scores eight candidate paths, runs the one with the best expected gain after price and latency, then fuses a confidence score. If the score is under the bar for that risk, it adds a single remedy — another retrieval, the code tool, a stronger model, or a verifier from a different model family — and stops when the score clears the bar, nothing left has a positive score, or it has added three steps. A high-risk question is checked even when the draft looks sure. If it still cannot clear the bar, it abstains.
 
 The tiers in this repo are simulated. They have a fixed, inspectable gap: the small tier knows short facts and guesses when it does not, the medium tier can read the bundled corpus and do short arithmetic, and the large tier also handles multi-step wording, calendar rollover, and class-level medical reading. Prices come from `configs/prices.json`. Local calls are GPU-seconds times an hourly rate. The large tier is priced as a hosted API. Nothing here is a measurement of Qwen, Gemma, or a frontier model.
@@ -11,12 +13,12 @@ pip install -r requirements.txt
 python -m neuroroute
 ```
 
-Open the console on port 8742. The chips on the left are the demo: a capital, two refund policies, a pencil count, the same count forced onto the small model, two medicine questions, an unknown company, a receipt, a medicine label, and a spoken question.
+Open [http://127.0.0.1:8742](http://127.0.0.1:8742). The server listens on localhost so a live API key stays on this machine. Set `NEUROROUTE_HOST=0.0.0.0` only if you mean to share it. The chips on the left are the demo: a capital, two refund policies, a pencil count, the same count forced onto the small model, two medicine questions, an unknown company, a receipt, a medicine label, and a spoken question.
 
 A Streamlit view of the same planner:
 
 ```bash
-streamlit run neuroroute/dashboard.py --server.port 8743 --server.address 0.0.0.0
+streamlit run neuroroute/dashboard.py --server.port 8743 --server.address 127.0.0.1
 ```
 
 ## What a run shows

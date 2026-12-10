@@ -7,3 +7,5 @@ data/ledger.sqlite-*
 tests/_ledger.sqlite
 *.egg-info/
 .streamlit/secrets.toml
+.env
+.env.*
